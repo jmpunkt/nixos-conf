@@ -19,7 +19,7 @@
   programs.wireshark.package = pkgs.wireshark;
 
   boot.kernelParams = [
-    "amd_iommu=on"
+    "amd_iommu=off"
     "iommu=pt"
     "amdgpu.vm_fragment_size=8"
     "ttm.pages_limit=31457280" # 120 gb
@@ -62,6 +62,7 @@
     games.enable = true;
     development.enable = true;
     locales.germany.enable = true;
+    virtualization.enable = true;
   };
   networking.hostName = "saturn256";
   hardware.amdgpu = {
@@ -73,7 +74,8 @@
   programs.ausweisapp.openFirewall = true;
 
   environment.systemPackages = with pkgs; [
-    unstable.pkgsRocm.llama-cpp
+    # unstable.pkgsRocm.llama-cpp
+    unstable.llama-cpp-vulkan
     nvtopPackages.amd
   ];
   system.stateVersion = "26.05";

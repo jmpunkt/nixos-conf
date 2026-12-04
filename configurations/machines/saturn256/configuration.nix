@@ -35,7 +35,6 @@
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
     };
-    initrd.systemd.enable = true;
     tmp.cleanOnBoot = true;
   };
 
@@ -77,5 +76,5 @@
     unstable.pkgsRocm.llama-cpp
     nvtopPackages.amd
   ];
-  system.stateVersion = "25.11";
+  system.stateVersion = "26.05";
 }

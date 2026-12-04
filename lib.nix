@@ -14,7 +14,7 @@ let
 in
 rec {
   defaultConfig =
-    nixpkgs:
+    nixpkgs: inputs:
     (
       {
         lib,
@@ -40,6 +40,10 @@ rec {
         # Allows commands like `nix shell self#jmpunkt.emacs`
         nix.registry.self.flake = self;
 
+        # NOTE: keep all flake inputs in the system closure to prevent
+        # refetching (see https://github.com/NixOS/nix/issues/3995).
+        system.extraDependencies = builtins.concatMap collectFlakeInputs (builtins.attrValues inputs);
+
         nixpkgs.overlays = minimumOverlays ++ [ mkUnstableOverlay ];
 
         # disable channels, but set nix-path
@@ -56,6 +60,11 @@ rec {
         ];
       }
     );
+
+  collectFlakeInputs =
+    input:
+    [ input ] ++ builtins.concatMap collectFlakeInputs (builtins.attrValues (input.inputs or { }));
+
   # provides NixOS system with default settings.
   mkSystem = stable.lib.makeOverridable (
     {
@@ -67,7 +76,7 @@ rec {
       specialArgs = { inherit inputs; };
       modules = [
         nixpkgs.nixosModules.notDetected
-        (defaultConfig nixpkgs)
+        (defaultConfig nixpkgs inputs)
         disko.nixosModules.disko
         ./modules/nixos
       ]

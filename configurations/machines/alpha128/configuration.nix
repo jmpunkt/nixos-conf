@@ -24,7 +24,6 @@
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
     };
-    initrd.systemd.enable = true;
     tmp.cleanOnBoot = true;
     blacklistedKernelModules = [
       # Disable: https://bbs.archlinux.org/viewtopic.php?id=239075

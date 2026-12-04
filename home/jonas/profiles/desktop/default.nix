@@ -29,7 +29,6 @@ in
         aspell
         aspellDicts.de
         aspellDicts.en
-        aspellDicts.en-computers
         enchant
         hunspell
         hunspellDicts.en-us-large

@@ -62,8 +62,8 @@ in
       # NOTE: Claims to have better performance.
       services.dbus.implementation = "broker";
 
-      services.scx.enable = true;
-      services.scx.scheduler = "scx_bpfland";
+      services.scx-loader.enable = true;
+      services.scx-loader.config.default_sched = "scx_bpfland";
       # Automatic garbage collection (system profiles)
       nix.gc = {
         automatic = true;
@@ -89,9 +89,9 @@ in
       networking.networkmanager.enable = true;
       systemd.services.NetworkManager-wait-online.enable = false;
       # Remove logs older than 3 days.
-      services.journald.extraConfig = ''
-        MaxFileSec=3day
-      '';
+      services.journald.settings.Journal = {
+        MaxFileSec = "3day";
+      };
     })
 
     (lib.mkIf (cfg.enable && !cfg.virtual) {

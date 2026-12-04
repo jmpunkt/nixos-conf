@@ -1,13 +1,16 @@
 {
   description = "My configuration as a flake";
   inputs = {
-    stable.url = "github:NixOS/nixpkgs/nixos-26.05";
-    unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    hardware.url = "github:NixOS/nixos-hardware";
+    stable.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
+    unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+    hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "stable";
+    };
     disko.url = "github:nix-community/disko/latest";
     disko.inputs.nixpkgs.follows = "stable";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "stable";
     };
     rust-overlay = {
@@ -16,7 +19,10 @@
     };
     emacs-overlay = {
       url = "github:nix-community/emacs-overlay";
-      inputs.nixpkgs.follows = "stable";
+      inputs = {
+        nixpkgs.follows = "unstable";
+        nixpkgs-stable.follows = "stable";
+      };
     };
     emacs-mirror = {
       url = "github:emacs-mirror/emacs";
@@ -32,7 +38,7 @@
       inputs.nixpkgs.follows = "stable";
     };
     stylix = {
-      url = "github:nix-community/stylix";
+      url = "github:nix-community/stylix/release-26.11";
       inputs.nixpkgs.follows = "stable";
     };
     flake-registry = {

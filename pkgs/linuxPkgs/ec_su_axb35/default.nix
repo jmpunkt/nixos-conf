@@ -3,6 +3,7 @@
   lib,
   fetchFromGitHub,
   kernel,
+  kernelModuleMakeFlags,
   kmod,
 }:
 stdenv.mkDerivation rec {
@@ -27,7 +28,7 @@ stdenv.mkDerivation rec {
     mv "hwmon/ec-su_axb35-hwmon.c" "hwmon/ec_su_axb35_hwmon.c"
   '';
 
-  makeFlags = [
+  makeFlags = kernelModuleMakeFlags ++ [
     "INSTALL_MOD_PATH=$(out)"
   ];
 

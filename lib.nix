@@ -13,6 +13,18 @@ let
   inherit (stable.lib.trivial) mod;
 in
 rec {
+  usedMinimumOverlays = [
+    (super: prev: {
+      temporaryPatch =
+        expectedRev: value:
+        if stable.rev != expectedRev then
+          throw "The Nixpkgs revision changed. The fix was only applicable for the revision ${expectedRev}. Please revise the change by either removing it or updating the revision to ${stable.rev}"
+        else
+          value;
+    })
+  ]
+  ++ minimumOverlays;
+
   defaultConfig =
     nixpkgs: inputs:
     (
@@ -44,7 +56,7 @@ rec {
         # refetching (see https://github.com/NixOS/nix/issues/3995).
         system.extraDependencies = builtins.concatMap collectFlakeInputs (builtins.attrValues inputs);
 
-        nixpkgs.overlays = minimumOverlays ++ [ mkUnstableOverlay ];
+        nixpkgs.overlays = usedMinimumOverlays ++ [ mkUnstableOverlay ];
 
         # disable channels, but set nix-path
         nix.channel.enable = lib.mkForce false;
@@ -92,7 +104,7 @@ rec {
           "vscode"
         ];
       inherit system;
-      overlays = minimumOverlays ++ additionalOverlays;
+      overlays = usedMinimumOverlays ++ additionalOverlays;
     };
   # Creates an overlay for a system which includes an attribute
   # `unstable` of all unstable nixpkgs.

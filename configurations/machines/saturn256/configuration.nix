@@ -31,6 +31,18 @@
   programs.nix-ld.enable = true;
 
   boot = {
+    kernelPackages = lib.mkForce (
+      pkgs.linuxPackagesFor (
+        pkgs.linux_latest.override {
+          kernelPatches = pkgs.linux_latest.kernelPatches ++ [
+            {
+              name = "gfx11-disable-pipe-1";
+              patch = ./gfx11-disable-pipe-1.patch;
+            }
+          ];
+        }
+      )
+    );
     loader = {
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
